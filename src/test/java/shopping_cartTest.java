@@ -26,14 +26,13 @@ Random rand=new Random();
     }
     @AfterEach
     public void AfterDriver(){
-        driver.quit();
         driver.close();
     }
     //בדיקה 1
     //בדיקה האם קיימים 6 פריטים מוצעים למכירה
     @Test
     public void SixItemInCart(){
-        List<WebElement>count_Item =driver.findElements(By.xpath("//botton[text()=Add to cart]"));
+        List<WebElement>count_Item = driver.findElements(By.xpath("//botton[text()=Add to cart]"));
         if (count_Item.size()==6) {
             System.out.println(" 6 פריטים מוצעים למכירה");
         }
@@ -42,25 +41,29 @@ Random rand=new Random();
     }
         //בדיקה 2
     @Test
-    public void threeItem(){
+    public void threeItem() throws InterruptedException {
         List<WebElement>count_Item =driver.findElements(By.xpath("//botton[text()=Add to cart]"));
         for (int i = 0; i < 3; i++) {
             int a=rand.nextInt(0,6);
             count_Item.get(i).click();
+            Thread.sleep(1000);
 
         }
         //מעבר לעגלה
         driver.findElement(By.className("shopping_cart_badge")).click();
+
         //בדיקה שהעגלה מלאה ב3 פריטים
         List<WebElement>count_ItemIn_agala =driver.findElements(By.xpath("//botton[text()=Remove]"));
-        if (count_ItemIn_agala.size()==6) {
+        if (count_ItemIn_agala.size()==3) {
             System.out.println(" 3 פריטים נמצאים בעגלה");
         }
         else
-            System.out.println("אין 3 פריטים בעגלה");
+            System.out.println("שגיאת מערכת! אין 3 פריטים בעגלה");
+
         //הסרת פריטים אחד לאחד
         for (int i = 0; i <count_ItemIn_agala.size() ; i++) {
             driver.findElements(By.xpath("//botton[text()=Remove]"));
+            Thread.sleep(1000);
         }
         //בדיקה שהעגלה ריקה
         count_ItemIn_agala =driver.findElements(By.xpath("//botton[text()=Remove]"));
@@ -74,10 +77,11 @@ Random rand=new Random();
     //בדיקה 3
     @Test
     public void Item_of_price(){
-        List<WebElement>ItemName =driver.findElements(By.className("inventory_item_name "));
-        List<WebElement>ItemPrice =driver.findElements(By.className("inventory_item_price "));
+        List<WebElement>ItemName =driver.findElements(By.className("inventory_item_name"));
+        List<WebElement>ItemPrice =driver.findElements(By.className("inventory_item_price"));
         for (int i = 0; i <ItemName.size() ; i++) {
-            System.out.println(" שם המוצר: "+ItemName.get(i)+" ומחירו: "+ItemPrice.get(i).getText());
+
+            System.out.println(" שם המוצר: "+(ItemName.get(i)).getText()+" ומחירו: "+(ItemPrice.get(i)).getText());
 
         }
     }
