@@ -14,7 +14,7 @@ public class LoginPage {
     By byName = By.id("user-name");
     By byPassord = By.id("password");
     By byLoginButton = By.id("login-button");
-    By byLoginButtonError = By.xpath("//div[@class='error-message-container error']");
+    By byLoginButtonError = By.xpath("//div[@class ='error-message-container error']");
 
     public void login(String userName,String PasswordValue){
         driver.findElement(byName).sendKeys(userName);
@@ -23,8 +23,8 @@ public class LoginPage {
     }
     public String LoginError(){
 //        driver.findElement(byLoginButton).click();
-//        return(driver.findElement(byLoginButtonError).getText());
-        return "error";
+        return(driver.findElement(byLoginButtonError).getText());
+//        return "error";
     }
 }
 

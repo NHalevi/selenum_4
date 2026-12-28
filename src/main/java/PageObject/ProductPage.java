@@ -26,5 +26,5 @@ public class ProductPage {
 
    }
    By Agalaa =By.className("shopping_cart_link");
-    public void Agalapublic(String AgalaName){driver.findElement(Agalaa).click();}
+    public void Agalapublic(){driver.findElement(Agalaa).click();}
 }

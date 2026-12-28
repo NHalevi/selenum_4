@@ -1,3 +1,4 @@
+import PageObject.AgalaPage;
 import PageObject.LoginPage;
 import PageObject.ProductPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -36,9 +37,21 @@ public class TestPage1 {
     public void targil1(){
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login("standard_user", "secret_sauce");
-        ProductPage.productPage = new ProductPage(driver);
-        productPage.AddProductToCart("Sauce Labs Bike Light");
-        productPage.AddProductToCart("Sauce Labs Onesie");
+        ProductPage productPage1 = new ProductPage(driver);
+        productPage1.AddProductToCart("Sauce Labs Bike Light");
+        productPage1.AddProductToCart("Sauce Labs Onesie");
+        int num =productPage1.getNumberCard();
+        Assertions.assertEquals(2,num,"המספר שעל העגלה אינו תואם את מס הפריטים שנבחרו");
+        productPage1.Agalapublic();
+        AgalaPage agalapage1= new AgalaPage(driver);
+        int SumInCart = agalapage1.sumagala();
+        Assertions.assertEquals(2,num,"המספר שעל העגלה אינו תואם את מס הפריטים שנבחרו");
+        agalapage1.chekout();
+
+        sicumKniyaPage sicumKniyaPage1 = new  sicumKniyaPage();
+
+        sicumKniyaPage1
+
     }
 
 
@@ -63,5 +76,5 @@ public class TestPage1 {
 //        loginPage.login("standard_user","secret_sauce");
 //        String error = loginPage.LoginError();
 //        Assertions.assertEquals("",error);
-    }
+//    }
 }
