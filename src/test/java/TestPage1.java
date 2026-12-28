@@ -34,11 +34,11 @@ public class TestPage1 {
 
     @Test
     public void targil1(){
-        LoginPage LoginPage = new LoginPage(driver);
-        LoginPage.login("standard_user", "secret_sauce");
-        ProductPage.ProductPage = new ProductPage(driver);
-        ProductPage.AddProductToCart("Sauce Labs Bike Light");
-        ProductPage.AddProductToCart("Sauce Labs Onesie");
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("standard_user", "secret_sauce");
+        ProductPage.productPage = new ProductPage(driver);
+        productPage.AddProductToCart("Sauce Labs Bike Light");
+        productPage.AddProductToCart("Sauce Labs Onesie");
     }
 
 
