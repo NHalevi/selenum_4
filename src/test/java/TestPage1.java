@@ -43,7 +43,7 @@ public class TestPage1 {
         productPage1.Agalapublic();
         AgalaPage agalapage1= new AgalaPage(driver);
         int SumInCart = agalapage1.sumagala();
-        System.out.println(SumInCart);
+        System.out.println("מספר הפריטים בעגלה: "+SumInCart);
         Assertions.assertEquals(2,SumInCart,"המספר שעל העגלה אינו תואם את מס הפריטים שנבחרו");
         agalapage1.chekout();
         TashlumPage TashlumPage1 = new TashlumPage(driver);
@@ -51,8 +51,10 @@ public class TestPage1 {
         sicumKniyaPage sicumKniyaPage1 = new sicumKniyaPage(driver);
         sicumKniyaPage1.sicumKniya();
         SiumPage SiumPage1 = new SiumPage(driver);
-        SiumPage1.sium();
+//        SiumPage1.sium();
         Assertions.assertEquals( true,SiumPage1.sium());
+        System.out.println("סיימתי!! ");
+
 
 
     }
