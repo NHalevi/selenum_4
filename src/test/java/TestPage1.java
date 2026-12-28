@@ -1,0 +1,67 @@
+import PageObject.LoginPage;
+import PageObject.ProductPage;
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class TestPage1 {
+    WebDriver driver;
+
+    @BeforeEach
+    public void startDriver(){
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+    }
+    @AfterEach
+    public void closeDriver(){
+        driver.quit();
+    }
+
+//    @BeforeAll
+//    public static void beforeAll(){
+//        WebDriverManager.chromedriver().setup();
+//        System.out.println("התחלת הרצת הטסטים");
+//    }
+
+//    @AfterAll
+//    public static void afterAll(){
+//        System.out.println("סיום הרצת הטסטים");
+//    }
+
+//    LoginPage LoginPage = new LoginPage(driver);
+
+    @Test
+    public void targil1(){
+        LoginPage LoginPage = new LoginPage(driver);
+        LoginPage.login("standard_user", "secret_sauce");
+        ProductPage.ProductPage = new ProductPage(driver);
+        ProductPage.AddProductToCart("Sauce Labs Bike Light");
+        ProductPage.AddProductToCart("Sauce Labs Onesie");
+    }
+
+
+
+//    @Test
+//    public void selectProductTest(){
+//        LoginPage loginPage = new LoginPage(driver);
+//        // loginPage.login("standard_user","secret_sauce");
+//        loginPage.login("performance_glitch_user","secret_sauce");
+//
+//
+//        ProductPage productPage = new ProductPage(driver);
+//        productPage.AddProductToCart("Test.allTheThings() T-Shirt (Red)");
+//        productPage.AddProductToCart();
+//        int numberOnCard = productPage.getNumberCard();
+//        Assertions.assertEquals(2,numberOnCard,"המספר שמופיע על העגלה לא תואם למספר המוצרים שהוספנו לסל");
+//        System.out.println("####סוף תסריט####");
+//    }
+//    @Test
+//    public void SortProductTest(){
+//        LoginPage loginPage = new LoginPage(driver);
+//        loginPage.login("standard_user","secret_sauce");
+//        String error = loginPage.LoginError();
+//        Assertions.assertEquals("",error);
+    }
+}
