@@ -52,6 +52,7 @@ public class TestPage1 {
         sicumKniyaPage1.sicumKniya();
         SiumPage SiumPage1 = new SiumPage(driver);
         SiumPage1.sium();
+        Assertions.assertEquals( true,SiumPage1.sium());
 
 
     }
